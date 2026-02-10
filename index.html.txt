@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>One Question 💘</title>
+
+  <style>
+    body {
+      background: #800020;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      text-align: center;
+      width: 340px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    img {
+      width: 170px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    #prompt {
+      min-height: 60px;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <img src="https://i.imgur.com/8Km9tLL.png" alt="Cute character">
+
+    <h2 id="question">Zara, would you be my Val? 💘</h2>
+
+    <p id="prompt"></p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_6b9fbc8f90.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const prompts = [
+      "I’ll buy you unhealthy amounts of Bounty chocolate 🍫",
+      "Unlimited mangoes, no questions asked 🥭",
+      "I’ll always check your lip gloss — respectfully ✨",
+      "Daily genuine compliments, no skips 💕",
+      "Custom-written poetry… Zara edition ✍🏽",
+      "I’ll remember the little things you casually mention 🧠✨",
+      "Priority replies — Zara > everything 📱",
+      "I’ll hype you like your personal PR manager 📣💕",
+      "Random ‘thinking of you’ messages, unprovoked 😌",
+      "I’ll listen properly, not just wait to talk 👂🏽",
+      "Soft dates, good laughs, zero stress ☕",
+      "Safe space energy, always 🤍"
+    ];
+
+    let noClicks = 0;
+
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const promptText = document.getElementById("prompt");
+    const question = document.getElementById("question");
+    const music = document.getElementById("bgMusic");
+
+    yesBtn.addEventListener("click", () => {
+      music.play().catch(() => {});
+      question.textContent = "Yayyy 🥹💘";
+      promptText.textContent = "Zara officially chose correctly 🤍 Happy Valentine’s Day!";
+      noBtn.style.display = "none";
+      yesBtn.textContent = "💞";
+    });
+
+    noBtn.addEventListener("click", () => {
+      music.play().catch(() => {});
+
+      if (noClicks < prompts.length) {
+        promptText.textContent = prompts[noClicks];
+        noClicks++;
+      }
+
+      const scale = 1 + noClicks * 0.12;
+      yesBtn.style.transform = `scale(${scale})`;
+
+      // simple dodge
+      noBtn.style.transform = `translateX(${Math.random() > 0.5 ? 40 : -40}px)`;
+    });
+  </script>
+
+</body>
+</html>
